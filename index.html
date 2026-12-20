@@ -1,745 +1,615 @@
 <!DOCTYPE html>
-<html lang="es" class="dark scroll-smooth">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portafolio Full Stack | LexPilot, Dentrax & Neicom</title>
+  <title>Pollyana Mendonça — Desarrolladora Java Full Stack Junior</title>
+  <meta name="description" content="Portfolio de Pollyana Mendonça da Silva: Desarrolladora Java Full Stack Junior (DAW) con base jurídica. Proyectos LexPilot, Dentrax y NeiCom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
           colors: {
-            accent: '#a855f7',
-            accentDark: '#7e22ce'
+            stoneBg: '#F6F5F2',
+            emeraldDeep: '#0F3D3E',
+            terracotta: '#B4654A',
+            charcoal: '#1A1F21',
+            slateWarm: '#556062',
+            borderWarm: '#E4E1DB',
+            pineObsidian: '#0B1314',
+            emeraldCard: '#132022',
+            sageBright: '#7AB0A0',
+            copperSoft: '#D48A70',
+            ivory: '#F2F4F3',
+            mist: '#9CB0AE',
+            borderPine: '#223639',
           }
         }
       }
-    }
+    };
+  </script>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('pm_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
   </script>
   <style>
-    .fade-in { animation: fadeIn 0.35s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .typing-cursor::after {
-      content: '|';
-      animation: blink 1s step-end infinite;
-      color: #a855f7;
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    @keyframes blink {
-      50% { opacity: 0; }
+    .project-card:hover {
+      transform: translateY(-4px);
     }
   </style>
 </head>
-<body class="bg-zinc-50 text-zinc-900 dark:bg-black dark:text-zinc-100 transition-colors duration-300 font-sans">
+<body class="bg-stoneBg text-charcoal dark:bg-pineObsidian dark:text-ivory antialiased selection:bg-terracotta/20 selection:text-emeraldDeep dark:selection:bg-copperSoft/25 dark:selection:text-ivory">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-black/80 border-b border-zinc-200 dark:border-purple-900/40">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#" class="font-bold text-lg tracking-tight flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-purple-500 shadow-[0_0_10px_#a855f7]"></span>
-        <span>Pollyana.dev<span class="text-purple-500"></span></span>
+  <!-- Navegación -->
+  <header class="sticky top-0 z-50 glass-nav bg-stoneBg/85 dark:bg-pineObsidian/85 border-b border-borderWarm dark:border-borderPine">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-full bg-emeraldDeep dark:bg-sageBright text-white dark:text-pineObsidian font-serif font-bold text-sm flex items-center justify-center shadow-sm">
+          PM
+        </span>
+        <span class="font-serif font-bold text-base sm:text-lg tracking-tight text-emeraldDeep dark:text-ivory">
+          Pollyana Mendonça
+        </span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-300">
-        <a href="#sobre-mi" class="hover:text-purple-400 transition">Sobre mí</a>
-        <a href="#proyectos" class="hover:text-purple-400 transition">Proyectos</a>
-        <a href="#lexpilot-api" class="hover:text-purple-400 transition">API LexPilot</a>
-        <a href="#stack" class="hover:text-purple-400 transition">Full Stack</a>
-        <a href="#contacto" class="hover:text-purple-400 transition">Contacto</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateWarm dark:text-mist">
+        <a href="#sobre-mi" class="hover:text-emeraldDeep dark:hover:text-sageBright transition-colors">Sobre mí</a>
+        <a href="#proyectos" class="hover:text-emeraldDeep dark:hover:text-sageBright transition-colors">Proyectos</a>
+        <a href="#competencias" class="hover:text-emeraldDeep dark:hover:text-sageBright transition-colors">Competencias</a>
+        <a href="#trayectoria" class="hover:text-emeraldDeep dark:hover:text-sageBright transition-colors">Trayectoria</a>
+        <a href="#contacto" class="hover:text-emeraldDeep dark:hover:text-sageBright transition-colors">Contacto</a>
       </nav>
-      <button id="themeToggle" class="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-purple-800/60 text-sm hover:bg-zinc-100 dark:hover:bg-purple-950/50 transition" aria-label="Cambiar tema">
-        ☀️ Claro
-      </button>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="p-2 rounded-lg border border-borderWarm dark:border-borderPine bg-white dark:bg-emeraldCard text-emeraldDeep dark:text-sageBright hover:border-terracotta dark:hover:border-copperSoft transition-colors"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="CV_Pollyana_Mendonca_Java_Full_Stack_Actualizado.pdf"
+          download
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emeraldDeep dark:bg-sageBright text-white dark:text-pineObsidian hover:opacity-95 transition-opacity"
+        >
+          Descargar CV
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="max-w-6xl mx-auto px-4 pt-20 pb-16 md:pt-28 md:pb-24 relative overflow-hidden">
-    <div class="hidden dark:block pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl"></div>
-    <div class="max-w-3xl relative z-10">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/30 mb-6">
-        <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-        Disponible para proyectos y oportunidades Full Stack
-      </span>
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4">
-        Hola, soy <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-500 to-violet-600">Pollyana Mendonça</span>
-      </h1>
-      <p class="text-xl md:text-2xl text-zinc-600 dark:text-zinc-300 font-medium h-8 mb-6">
-        <span id="typingText" class="typing-cursor"></span>
-      </p>
-      <p class="text-zinc-600 dark:text-zinc-400 text-base md:text-lg leading-relaxed mb-8">
-        Vengo del ámbito jurídico y hoy construyo aplicaciones web completas, APIs REST seguras con JWT y control de acceso por roles (RBAC), uniendo criterio legal y tecnología en proyectos de <strong class="text-zinc-900 dark:text-white">LegalTech</strong> y <strong class="text-zinc-900 dark:text-white">HealthTech</strong>.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="#sobre-mi" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold transition shadow-lg shadow-purple-600/25">
-          Conoce mi historia
-        </a>
-        <a href="#proyectos" class="px-6 py-3 rounded-xl border border-zinc-300 dark:border-purple-800/70 hover:border-purple-400 hover:bg-purple-950/30 font-semibold transition">
-          Ver proyectos
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SOBRE MÍ -->
-  <section id="sobre-mi" class="max-w-6xl mx-auto px-4 py-16 border-t border-zinc-200 dark:border-purple-900/30">
-    <div class="grid md:grid-cols-12 gap-10 items-start">
-      <div class="md:col-span-7 space-y-4">
-        <span class="text-xs font-semibold uppercase tracking-wider text-purple-500 dark:text-purple-400">Trayectoria & Reconversión</span>
-        <h2 class="text-3xl font-bold tracking-tight">Sobre mí</h2>
-        <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          Mi trayectoria comenzó en el sector jurídico, un entorno donde el rigor documental, la confidencialidad y la precisión en los procesos marcan la diferencia. Trabajar con normativa y expedientes me dio una base muy sólida para analizar reglas complejas, detectar excepciones y diseñar soluciones con criterio.
-        </p>
-        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          Con el tiempo decidí dar el salto hacia la tecnología para pasar de interpretar marcos normativos a construir software que ordena y automatiza el trabajo real. Mis primeros pasos se consolidaron en el CFGS en Desarrollo de Aplicaciones Web (DAW), donde colaboré en el proyecto <strong class="text-zinc-900 dark:text-white">Neicom</strong> como Trabajo Fin de Curso (TFC) junto a compañeros de clase, además de impulsar <strong class="text-zinc-900 dark:text-white">LexPilot</strong> como proyecto personal, asentando mis fundamentos en arquitectura web, bases de datos, programación y trabajo colaborativo.
-        </p>
-        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          Hoy aplico esa doble mirada a proyectos Full Stack: en <strong class="text-zinc-900 dark:text-white">LexPilot</strong> combino Java 21, Spring Boot 4.1, seguridad JWT/RBAC, PostgreSQL 17 y una integración experimental con Google Gemini API, mientras sigo ampliando experiencia en entornos como <strong class="text-zinc-900 dark:text-white">Dentrax</strong>.
-        </p>
-      </div>
-
-      <div class="md:col-span-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-900/40 p-6">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-purple-500 dark:text-purple-400 mb-5">Etapas del cambio</h3>
-        <ol class="relative border-l border-purple-500/40 ml-2 space-y-6">
-          <li class="pl-5">
-            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-            <p class="text-xs font-mono text-purple-400">01 · Origen</p>
-            <h4 class="font-semibold text-sm">Sector jurídico</h4>
-            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Análisis normativo, gestión de expedientes, rigor documental y sensibilidad ante datos sensibles.</p>
-          </li>
-          <li class="pl-5">
-            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-fuchsia-500"></span>
-            <p class="text-xs font-mono text-fuchsia-400">02 · Primeros pasos</p>
-            <h4 class="font-semibold text-sm">CFGS DAW & trabajo en equipo</h4>
-            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Fundamentos de arquitectura web, bases de datos y programación; TFC Neicom junto a compañeros de clase.</p>
-          </li>
-          <li class="pl-5">
-            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-violet-500"></span>
-            <p class="text-xs font-mono text-violet-400">03 · Presente</p>
-            <h4 class="font-semibold text-sm">Proyectos Full Stack . LegalTech . Dentrax</h4>
-            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">LexPilot (Java 21, Spring Boot 4.1, JWT/RBAC, PostgreSQL 17, Gemini API) y Dentrax.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROYECTOS -->
-  <section id="proyectos" class="max-w-6xl mx-auto px-4 py-16 border-t border-zinc-200 dark:border-purple-900/30">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-      <div>
-        <h2 class="text-3xl font-bold tracking-tight">Proyectos Destacados</h2>
-        <p class="text-zinc-600 dark:text-zinc-400 mt-1">Desde mi proyecto personal hasta el Trabajo Fin de Curso en equipo en FP Superior de DAW.</p>
-      </div>
-      <div class="flex flex-wrap gap-2" id="projectFilters">
-        <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-purple-600 text-white transition">Todos</button>
-        <button data-filter="fullstack" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-transparent dark:border-purple-900/30 hover:border-purple-500/50 transition">Full Stack</button>
-        <button data-filter="backend" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-transparent dark:border-purple-900/30 hover:border-purple-500/50 transition">Backend & IA</button>
-        <button data-filter="daw" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-transparent dark:border-purple-900/30 hover:border-purple-500/50 transition">FP DAW</button>
-      </div>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6" id="projectsGrid">
-      <!-- LexPilot -->
-      <article data-tags="fullstack backend" class="project-card group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-900/40 hover:border-purple-500 transition shadow-sm hover:shadow-purple-900/20">
-        <div class="relative aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-purple-900/30">
-          <img
-            src="lexpilot.png"
-            alt="Captura de pantalla de LexPilot"
-            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
-        <div class="p-6 flex flex-col justify-between flex-1">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-300">En desarrollo</span>
-              <span class="text-xs text-zinc-500">LegalTech & IA</span>
-            </div>
-            <h3 class="text-xl font-bold mb-2">LexPilot</h3>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 leading-relaxed">
-              Plataforma de gestión jurídica e IA con autenticación JWT, control de acceso por roles (<code>ADMIN</code>, <code>ABOGADO</code>, <code>CLIENTE</code>) y arquitectura preparada para integración experimental con IA.
-            </p>
-            <div class="mb-6 space-y-2.5">
-              <div>
-                <p class="text-[11px] uppercase tracking-wider font-semibold text-purple-500 dark:text-purple-400 mb-1.5">Frontend</p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">HTML5</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">CSS3</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">JavaScript</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Fetch API</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">LocalStorage</span>
-                </div>
-              </div>
-              <div>
-                <p class="text-[11px] uppercase tracking-wider font-semibold text-purple-500 dark:text-purple-400 mb-1.5">Backend & Datos</p>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Java 21</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Spring Boot 4.1</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Spring Web</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Spring Security</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">JWT</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Maven</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">PostgreSQL 17</span>
-                  <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Google Gemini API</span>
-                </div>
-              </div>
-            </div>
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine text-terracotta dark:text-copperSoft">
+            Granada, España 
           </div>
-          <button onclick="openModal('lexpilot')" class="w-full py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-purple-600 hover:text-white border border-transparent dark:border-purple-900/40 font-medium text-sm transition">
-            Ver caso de estudio →
-          </button>
-        </div>
-      </article>
 
-      <!-- Dentrax -->
-      <article data-tags="fullstack" class="project-card group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-900/40 hover:border-purple-500 transition shadow-sm hover:shadow-purple-900/20">
-        <div class="relative aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-purple-900/30">
-          <img
-            src="dentrax.png"
-            alt="Captura de pantalla de Dentrax"
-            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-emeraldDeep dark:text-ivory">
+            Pollyana Mendonça 
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-terracotta dark:text-copperSoft">
+            Desarrolladora Java Full Stack Junior · CFGS DAW
+          </p>
+
+          <p class="text-base sm:text-lg leading-relaxed text-slateWarm dark:text-mist max-w-2xl">
+            Combino criterio jurídico y rigor documental con arquitectura web moderna en Java, Spring Boot, PostgreSQL y frontend para construir software claro, seguro y útil.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#contacto"
+              class="px-6 py-3 rounded-xl text-sm font-semibold bg-emeraldDeep dark:bg-sageBright text-white dark:text-pineObsidian hover:opacity-95 transition-opacity shadow-sm"
+            >
+              Contactar
+            </a>
+            <a
+              href="#proyectos"
+              class="px-6 py-3 rounded-xl text-sm font-semibold bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine text-charcoal dark:text-ivory hover:border-terracotta dark:hover:border-copperSoft transition-colors"
+            >
+              Ver proyectos
+            </a>
+            <a
+              href="CV_Pollyana_Mendonca_Java_Full_Stack_Actualizado.pdf"
+              download
+              class="px-5 py-3 rounded-xl text-sm font-semibold bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine text-emeraldDeep dark:text-sageBright hover:border-terracotta dark:hover:border-copperSoft transition-colors"
+            >
+              CV (PDF)
+            </a>
+            <a
+              href="https://www.linkedin.com/in/pollyanamendonca/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl text-sm font-semibold text-terracotta dark:text-copperSoft hover:underline"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+
+          <div class="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-slateWarm dark:text-mist">
+            <span>Portugués (nativo)</span>
+            <span>·</span>
+            <span>Español (nativo / bilingüe)</span>
+            <span>·</span>
+            <span>Inglés (profesional)</span>
+            <span>·</span>
+            <span>Teletrabajo y posibilidad de movilidad geográfica</span>
+          </div>
         </div>
-        <div class="p-6 flex flex-col justify-between flex-1">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300">En desarrollo</span>
-              <span class="text-xs text-zinc-500">HealthTech</span>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative">
+            <div class="absolute -inset-3 rounded-full bg-terracotta/15 dark:bg-copperSoft/15 blur-xl"></div>
+            <img
+              src="polly_perfil.png"
+              alt="Retrato profesional de Pollyana Mendonça da Silva"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22 viewBox=%220 0 320 320%22><rect width=%22320%22 height=%22320%22 rx=%22160%22 fill=%22%230F3D3E%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23F6F5F2%22 font-family=%22Georgia,serif%22 font-size=%2292%22 font-weight=%22bold%22>PM</text></svg>';"
+              class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full object-cover border-4 border-white dark:border-emeraldCard shadow-xl"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="max-w-6xl mx-auto border-borderWarm dark:border-borderPine" />
+
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="py-16 sm:py-20 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta dark:text-copperSoft">Sobre mí</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep dark:text-ivory">
+            Del rigor normativo a la ingeniería de software
+          </h2>
+        </div>
+
+        <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 sm:p-9 space-y-5 text-base leading-relaxed text-slateWarm dark:text-mist shadow-sm">
+          <p>
+            Mi trayectoria profesional comenzó en el ámbito jurídico, donde desarrollé habilidades de análisis, rigor documental, organización y atención al detalle. Mi experiencia trabajando con normativa y expedientes me proporcionó una base sólida para comprender procesos complejos, gestionar información y resolver problemas con precisión.
+          </p>
+          <p>
+            Actualmente estoy orientando mi carrera profesional hacia el desarrollo de aplicaciones web, cursando el Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web (DAW), cuya finalización está prevista para junio de 2027.
+          </p>
+          <p>
+            Estoy dando mis primeros pasos en el mundo del desarrollo web a través de proyectos académicos y personales, así como de mis prácticas formativas en <strong class="font-semibold text-emeraldDeep dark:text-ivory">Gesvision</strong>, empresa especializada en software de gestión para ópticas, donde estoy conociendo de cerca el funcionamiento de una solución SaaS y las necesidades de sus usuarios.
+          </p>
+          <p>
+            También participo en <strong class="font-semibold text-emeraldDeep dark:text-ivory">NeiCom</strong>, proyecto grupal desarrollado como Trabajo Fin de Curso (TFC) de DAW, orientado a la creación de una plataforma web para la gestión de comunidades de vecinos. Paralelamente, desarrollo <strong class="font-semibold text-emeraldDeep dark:text-ivory">LexPilot</strong>, un proyecto personal de LegalTech con el que estoy poniendo en práctica mis conocimientos de programación, bases de datos, arquitectura web y desarrollo Full Stack.
+          </p>
+          <p>
+            Mi objetivo es seguir aprendiendo, adquirir experiencia en entornos profesionales y crecer como desarrolladora web, combinando mi formación tecnológica con la capacidad analítica y organizativa adquirida durante mi trayectoria jurídica.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="py-16 sm:py-20 px-5 sm:px-8 bg-white/60 dark:bg-emeraldCard/40 border-y border-borderWarm dark:border-borderPine">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-widest text-terracotta dark:text-copperSoft">Proyectos</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep dark:text-ivory">
+              Soluciones desarrolladas
+            </h2>
+          </div>
+          <p class="text-sm text-slateWarm dark:text-mist">
+            Selecciona una tarjeta para ver detalles técnicos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- LexPilot -->
+          <article
+            onclick="openProjectModal('lexpilot')"
+            class="project-card cursor-pointer bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine hover:border-terracotta dark:hover:border-copperSoft rounded-2xl p-6 flex flex-col justify-between shadow-sm"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emeraldDeep/10 dark:bg-sageBright/15 text-emeraldDeep dark:text-sageBright">
+                  Proyecto Personal
+                </span>
+                <span class="text-xs text-slateWarm dark:text-mist">LegalTech</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-emeraldDeep dark:text-ivory">LexPilot</h3>
+              <p class="text-sm leading-relaxed text-slateWarm dark:text-mist">
+                Aplicación web del ámbito jurídico con autenticación JWT/RBAC, persistencia en PostgreSQL 17 e integración experimental con Google Gemini API.
+              </p>
             </div>
-            <h3 class="text-xl font-bold mb-2">Dentrax</h3>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 leading-relaxed">
-              Sistema web para la gestión integral de clínicas dentales: agenda de citas, historial clínico de pacientes, seguimiento de tratamientos y panel administrativo modular.
-            </p>
-            <div class="mb-6">
-              <p class="text-[11px] uppercase tracking-wider font-semibold text-purple-500 dark:text-purple-400 mb-2">Tecnologías utilizadas</p>
+            <div class="pt-6 space-y-4">
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">HTML5 / CSS3</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Tailwind CSS</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">JavaScript (ES6+)</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">API REST</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">SQL</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Java 21</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Spring Boot 4.1</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">JWT / RBAC</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">PostgreSQL 17</span>
               </div>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta dark:text-copperSoft">
+                Ver ficha técnica →
+              </span>
             </div>
-          </div>
-          <button onclick="openModal('dentrax')" class="w-full py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-purple-600 hover:text-white border border-transparent dark:border-purple-900/40 font-medium text-sm transition">
-            Ver caso de estudio →
-          </button>
-        </div>
-      </article>
+          </article>
 
-      <!-- Neicom -->
-      <article data-tags="fullstack daw" class="project-card group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-900/40 hover:border-purple-500 transition shadow-sm hover:shadow-purple-900/20">
-        <div class="relative aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-purple-900/30">
-          <img
-            src="Neicom.png"
-            alt="Captura de pantalla de Neicom"
-            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
-        <div class="p-6 flex flex-col justify-between flex-1">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-violet-500/15 text-violet-600 dark:text-violet-300">Finalizado · TFC</span>
-              <span class="text-xs text-zinc-500">FP Superior DAW</span>
+          <!-- Dentrax -->
+          <article
+            onclick="openProjectModal('dentrax')"
+            class="project-card cursor-pointer bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine hover:border-terracotta dark:hover:border-copperSoft rounded-2xl p-6 flex flex-col justify-between shadow-sm"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emeraldDeep/10 dark:bg-sageBright/15 text-emeraldDeep dark:text-sageBright">
+                  Proyecto Personal
+                </span>
+                <span class="text-xs text-slateWarm dark:text-mist">Gestión Clínica</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-emeraldDeep dark:text-ivory">Dentrax</h3>
+              <p class="text-sm leading-relaxed text-slateWarm dark:text-mist">
+                Aplicación web de gestión odontológica para pacientes, profesionales, citas, tratamientos e historial de actividad bajo arquitectura REST.
+              </p>
             </div>
-            <h3 class="text-xl font-bold mb-2">Neicom</h3>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 leading-relaxed">
-              Trabajo de Fin de Curso (TFC) en equipo junto a compañeros de DAW. Gestión de comunidades: incidencias, avisos, propuestas y administración de usuarios.
-            </p>
-            <div class="mb-6">
-              <p class="text-[11px] uppercase tracking-wider font-semibold text-purple-500 dark:text-purple-400 mb-2">Tecnologías utilizadas</p>
+            <div class="pt-6 space-y-4">
               <div class="flex flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">HTML5 / CSS3</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">JavaScript</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">Node.js / Express</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">SQL / Relacional</span>
-                <span class="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-purple-950/50 dark:text-purple-200 border border-transparent dark:border-purple-900/40">CRUD</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Java</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Spring Boot</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">JPA & PostgreSQL</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Bootstrap 5</span>
               </div>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta dark:text-copperSoft">
+                Ver ficha técnica →
+              </span>
             </div>
-          </div>
-          <button onclick="openModal('neicom')" class="w-full py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-purple-600 hover:text-white border border-transparent dark:border-purple-900/40 font-medium text-sm transition">
-            Ver caso de estudio →
-          </button>
-        </div>
-      </article>
-    </div>
-  </section>
+          </article>
 
-  <!-- SIMULADOR API & RBAC LEXPILOT -->
-  <section id="lexpilot-api" class="max-w-6xl mx-auto px-4 py-16 border-t border-zinc-200 dark:border-purple-900/30">
-    <div class="mb-8">
-      <h2 class="text-3xl font-bold tracking-tight">Simulador API & RBAC — LexPilot</h2>
-      <p class="text-zinc-600 dark:text-zinc-400 mt-1">
-        Cambia el rol del token JWT para comprobar cómo responde la capa de seguridad en cada endpoint.
-      </p>
-    </div>
-
-    <div class="rounded-2xl bg-zinc-950 border border-purple-900/50 overflow-hidden shadow-2xl shadow-purple-950/30 text-zinc-100">
-      <div class="px-4 py-3 bg-black border-b border-purple-900/40 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs font-mono text-zinc-400">
-          <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-          <span class="w-3 h-3 rounded-full bg-purple-500"></span>
-          <span class="ml-2">lexpilot-api.local/api/usuarios</span>
-        </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="text-zinc-400">Rol del Token JWT:</span>
-          <select id="roleSelector" class="bg-zinc-900 border border-purple-800/70 rounded-lg px-3 py-1.5 font-mono text-purple-300 focus:outline-none focus:border-purple-400">
-            <option value="ADMIN">ADMIN</option>
-            <option value="ABOGADO">ABOGADO</option>
-            <option value="CLIENTE">CLIENTE</option>
-            <option value="NONE">Sin Token</option>
-          </select>
+          <!-- NeiCom -->
+          <article
+            onclick="openProjectModal('neicom')"
+            class="project-card cursor-pointer bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine hover:border-terracotta dark:hover:border-copperSoft rounded-2xl p-6 flex flex-col justify-between shadow-sm"
+          >
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-terracotta/15 dark:bg-copperSoft/20 text-terracotta dark:text-copperSoft">
+                  TFC · DAW
+                </span>
+                <span class="text-xs text-slateWarm dark:text-mist">Trabajo en Equipo</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-emeraldDeep dark:text-ivory">NeiCom</h3>
+              <p class="text-sm leading-relaxed text-slateWarm dark:text-mist">
+                Proyecto grupal de Trabajo Fin de Curso (TFC) en DAW para la gestión de comunidades de vecinos, participando en diseño, desarrollo e integración web.
+              </p>
+            </div>
+            <div class="pt-6 space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Arquitectura Web</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">APIs REST</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-stoneBg dark:bg-pineObsidian border border-borderWarm dark:border-borderPine">Git & Colaboración</span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta dark:text-copperSoft">
+                Ver ficha técnica →
+              </span>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="grid md:grid-cols-12">
-        <div class="md:col-span-5 border-b md:border-b-0 md:border-r border-purple-900/30 p-4 space-y-2" id="endpointList">
-          <button data-ep="get_all" class="ep-btn w-full text-left px-3 py-2.5 rounded-lg bg-purple-950/40 border border-purple-500/60 flex items-center gap-3 transition">
-            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">GET</span>
-            <span class="text-sm font-mono">/api/usuarios</span>
-          </button>
-          <button data-ep="post" class="ep-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-purple-950/30 border border-transparent flex items-center gap-3 transition">
-            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">POST</span>
-            <span class="text-sm font-mono">/api/usuarios</span>
-          </button>
-          <button data-ep="get_one" class="ep-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-purple-950/30 border border-transparent flex items-center gap-3 transition">
-            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">GET</span>
-            <span class="text-sm font-mono">/api/usuarios/{id}</span>
-          </button>
-          <button data-ep="put" class="ep-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-purple-950/30 border border-transparent flex items-center gap-3 transition">
-            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">PUT</span>
-            <span class="text-sm font-mono">/api/usuarios/{id}</span>
-          </button>
-          <button data-ep="delete" class="ep-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-purple-950/30 border border-transparent flex items-center gap-3 transition">
-            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-400">DELETE</span>
-            <span class="text-sm font-mono">/api/usuarios/{id}</span>
-          </button>
+    <!-- Competencias técnicas -->
+    <section id="competencias" class="py-16 sm:py-20 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta dark:text-copperSoft">Competencias</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep dark:text-ivory">
+            Stack técnico y metodológico
+          </h2>
         </div>
 
-        <div class="md:col-span-7 p-5 flex flex-col justify-between bg-black/60">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 space-y-3">
+            <h3 class="font-semibold text-emeraldDeep dark:text-sageBright">Backend y programación</h3>
+            <p class="text-sm text-slateWarm dark:text-mist leading-relaxed">Java, Spring Boot, JPA, JavaScript, seguridad JWT/RBAC.</p>
+          </div>
+          <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 space-y-3">
+            <h3 class="font-semibold text-emeraldDeep dark:text-sageBright">Frontend</h3>
+            <p class="text-sm text-slateWarm dark:text-mist leading-relaxed">HTML5, CSS3, JavaScript (DOM), Angular, Bootstrap 5.</p>
+          </div>
+          <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 space-y-3">
+            <h3 class="font-semibold text-emeraldDeep dark:text-sageBright">Bases de datos</h3>
+            <p class="text-sm text-slateWarm dark:text-mist leading-relaxed">SQL, PostgreSQL, modelado y bases de datos relacionales.</p>
+          </div>
+          <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 space-y-3">
+            <h3 class="font-semibold text-emeraldDeep dark:text-sageBright">Arquitectura y servicios</h3>
+            <p class="text-sm text-slateWarm dark:text-mist leading-relaxed">Servicios web, APIs REST, arquitectura cliente-servidor.</p>
+          </div>
+          <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 space-y-3">
+            <h3 class="font-semibold text-emeraldDeep dark:text-sageBright">Herramientas y plataformas</h3>
+            <p class="text-sm text-slateWarm dark:text-mist leading-relaxed">Visual Studio Code, WordPress, PrestaShop, Power BI, ofimática.</p>
+          </div>
+          <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 space-y-3">
+            <h3 class="font-semibold text-emeraldDeep dark:text-sageBright">Valor añadido</h3>
+            <p class="text-sm text-slateWarm dark:text-mist leading-relaxed">Análisis de procesos, gestión de incidencias, documentación técnica, RGPD.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria y formación en LinkedIn -->
+    <section id="trayectoria" class="py-16 sm:py-20 px-5 sm:px-8 bg-white/60 dark:bg-emeraldCard/40 border-y border-borderWarm dark:border-borderPine">
+      <div class="max-w-5xl mx-auto space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta dark:text-copperSoft">
+            Trayectoria y formación
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep dark:text-ivory">
+            Consulta mi historial completo en LinkedIn
+          </h2>
+          <p class="text-sm sm:text-base text-slateWarm dark:text-mist">
+            Para mantener el portfolio ágil y siempre actualizado, la experiencia profesional, la formación académica y los cursos complementarios se consultan directamente en mi perfil de LinkedIn.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a
+            href="https://www.linkedin.com/in/pollyanamendonca/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine hover:border-terracotta dark:hover:border-copperSoft rounded-2xl p-7 flex flex-col justify-between transition-all shadow-sm"
+          >
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta dark:text-copperSoft">
+                Experiencia profesional
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-emeraldDeep dark:text-ivory">
+                Historial laboral en LinkedIn
+              </h3>
+              <p class="text-sm text-slateWarm dark:text-mist">
+                Prácticas en desarrollo web, tramitación judicial, administración pública y coordinación de procesos.
+              </p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep dark:text-sageBright group-hover:translate-x-1 transition-transform">
+              Abrir experiencia en LinkedIn ↗
+            </span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/pollyanamendonca/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine hover:border-terracotta dark:hover:border-copperSoft rounded-2xl p-7 flex flex-col justify-between transition-all shadow-sm"
+          >
+            <div class="space-y-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta dark:text-copperSoft">
+                Formación y titulaciones
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-emeraldDeep dark:text-ivory">
+                Estudios y certificaciones en LinkedIn
+              </h3>
+              <p class="text-sm text-slateWarm dark:text-mist">
+                CFGS DAW, Administración y Finanzas, posgrado en Derecho de Extranjería, Derecho y formación complementaria.
+              </p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep dark:text-sageBright group-hover:translate-x-1 transition-transform">
+              Abrir formación en LinkedIn ↗
+            </span>
+          </a>
+        </div>
+
+        <div class="text-center pt-2">
+          <a
+            href="CV_Pollyana_Mendonca_Java_Full_Stack_Actualizado.pdf"
+            download
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emeraldDeep dark:bg-sageBright text-white dark:text-pineObsidian hover:opacity-95 transition-opacity"
+          >
+            Descargar CV 
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta dark:text-copperSoft">Contacto</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep dark:text-ivory">
+            Hablemos sobre tu equipo o proyecto
+          </h2>
+          <p class="text-sm sm:text-base text-slateWarm dark:text-mist leading-relaxed">
+            Busco una primera oportunidad profesional como desarrolladora Java Full Stack Junior, en modalidad presencial en Granada, híbrida o en remoto.
+          </p>
+
+          <div class="space-y-3 text-sm pt-2">
+            <div class="flex items-center justify-between gap-3 bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-xl px-4 py-3">
+              <span class="font-medium truncate">pollyanamend@gmail.com</span>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="text-xs font-semibold text-terracotta dark:text-copperSoft hover:underline shrink-0"
+              >
+                Copiar
+              </button>
+            </div>
+            <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-xl px-4 py-3 text-slateWarm dark:text-mist">
+              +34 746 082 938 · Granada, España
+            </div>
+          </div>
+        </div>
+
+        <form
+          id="contactForm"
+          class="lg:col-span-7 bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slateWarm dark:text-mist mb-1.5">Nombre</label>
+              <input id="name" name="name" type="text" required placeholder="Tu nombre" class="w-full rounded-xl border border-borderWarm dark:border-borderPine bg-stoneBg dark:bg-pineObsidian px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta dark:focus:border-copperSoft" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slateWarm dark:text-mist mb-1.5">Correo</label>
+              <input id="email" name="email" type="email" required placeholder="tu@empresa.com" class="w-full rounded-xl border border-borderWarm dark:border-borderPine bg-stoneBg dark:bg-pineObsidian px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta dark:focus:border-copperSoft" />
+            </div>
+          </div>
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-mono text-zinc-400">Respuesta HTTP simulada</span>
-              <span id="statusBadge" class="px-2.5 py-1 rounded text-xs font-bold font-mono bg-emerald-500/20 text-emerald-400">200 OK</span>
-            </div>
-            <pre id="responseOutput" class="text-xs md:text-sm font-mono text-purple-300 bg-zinc-950 p-4 rounded-xl border border-purple-900/40 overflow-x-auto leading-relaxed"></pre>
+            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slateWarm dark:text-mist mb-1.5">Mensaje</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Cuéntame sobre la vacante o el proyecto..." class="w-full rounded-xl border border-borderWarm dark:border-borderPine bg-stoneBg dark:bg-pineObsidian px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta dark:focus:border-copperSoft"></textarea>
           </div>
-          <p id="epDescription" class="text-xs text-zinc-400 mt-4"></p>
-        </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <button type="submit" class="px-6 py-3 rounded-xl text-sm font-semibold bg-emeraldDeep dark:bg-sageBright text-white dark:text-pineObsidian hover:opacity-95 transition-opacity">
+              Preparar correo
+            </button>
+            <span id="formStatus" class="text-xs text-slateWarm dark:text-mist"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-borderWarm dark:border-borderPine py-8 px-5 sm:px-8 text-center text-xs sm:text-sm text-slateWarm dark:text-mist">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© <span id="year"></span> Pollyana Mendonça da Silva</span>
+      <div class="flex items-center gap-5">
+        <a href="https://www.linkedin.com/in/pollyanamendonca/" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldDeep dark:hover:text-sageBright">LinkedIn</a>
+        <a href="mailto:pollyanamend@gmail.com" class="hover:text-emeraldDeep dark:hover:text-sageBright">Email</a>
       </div>
     </div>
-  </section>
-
-  <!-- STACK TECNOLÓGICO -->
-  <section id="stack" class="max-w-6xl mx-auto px-4 py-16 border-t border-zinc-200 dark:border-purple-900/30">
-    <h2 class="text-3xl font-bold tracking-tight mb-6">Full Stack Tecnológico</h2>
-    <div class="flex flex-wrap gap-2 mb-6" id="stackTabs">
-      <button data-tab="backend" class="stack-tab px-4 py-2 rounded-lg text-sm font-medium bg-purple-600 text-white transition">Backend & Seguridad</button>
-      <button data-tab="frontend" class="stack-tab px-4 py-2 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-transparent dark:border-purple-900/30 transition">Frontend</button>
-      <button data-tab="data" class="stack-tab px-4 py-2 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-transparent dark:border-purple-900/30 transition">Datos, IA & Herramientas</button>
-    </div>
-    <div id="stackContent" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 fade-in"></div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto" class="max-w-6xl mx-auto px-4 py-16 border-t border-zinc-200 dark:border-purple-900/30">
-    <div class="grid md:grid-cols-2 gap-10 items-start">
-      <div>
-        <h2 class="text-3xl font-bold tracking-tight mb-3">Contacto</h2>
-        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-          ¿Te interesa alguno de mis proyectos o buscas un desarrollador Full Stack / Backend? Escríbeme a través del formulario o conecta en mis redes.
-        </p>
-        <div class="space-y-3 text-sm">
-          <p class="flex items-center gap-2"><span class="text-purple-500">●</span> <strong>Email:</strong> pollyanamend@gmail.com</p>
-          <p class="flex items-center gap-2"><span class="text-purple-500">●</span> <strong>GitHub:</strong> <a href="https://github.com/Pollyanamendonca" target="_blank" class="hover:text-purple-400 underline">github.com/Pollyanamendonca</a></p>
-          <p class="flex items-center gap-2"><span class="text-purple-500">●</span> <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/pollyanamendonca/" target="_blank" class="hover:text-purple-400 underline">linkedin.com/in/pollyanamendonca</a></p>
-        </div>
-      </div>
-
-      <form id="contactForm" class="p-6 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-900/40 space-y-4">
-        <div>
-          <label class="block text-sm font-medium mb-1">Nombre</label>
-          <input type="text" id="nameInput" required placeholder="Tu nombre" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-black border border-zinc-300 dark:border-purple-900/50 focus:outline-none focus:border-purple-500 text-sm" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium mb-1">Correo electrónico</label>
-          <input type="email" id="emailInput" required placeholder="tu@correo.com" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-black border border-zinc-300 dark:border-purple-900/50 focus:outline-none focus:border-purple-500 text-sm" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium mb-1">Mensaje</label>
-          <textarea id="msgInput" rows="4" required placeholder="Cuéntame sobre el proyecto o propuesta..." class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-black border border-zinc-300 dark:border-purple-900/50 focus:outline-none focus:border-purple-500 text-sm"></textarea>
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition shadow-lg shadow-purple-600/20">
-          Enviar mensaje
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-zinc-200 dark:border-purple-900/30 py-8 text-center text-sm text-zinc-500">
-    © <span id="year"></span> Pollyana Mendonça · Portafolio Full Stack
   </footer>
 
-  <!-- MODAL DE PROYECTOS -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-800/60 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl shadow-purple-950/40 fade-in max-h-[90vh] flex flex-col">
-      <div class="aspect-video w-full bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-purple-900/40 overflow-hidden shrink-0">
-        <img id="modalImage" src="" alt="" class="w-full h-full object-cover object-top" />
+  <!-- Modal de proyecto -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" onclick="closeProjectModal(event)">
+    <div class="bg-white dark:bg-emeraldCard border border-borderWarm dark:border-borderPine rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="modalTag" class="text-xs font-semibold uppercase tracking-widest text-terracotta dark:text-copperSoft"></p>
+          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-emeraldDeep dark:text-ivory mt-1"></h3>
+        </div>
+        <button onclick="closeProjectModal()" aria-label="Cerrar" class="text-slateWarm dark:text-mist hover:text-charcoal dark:hover:text-ivory text-xl leading-none">×</button>
       </div>
-      <div class="p-6 overflow-y-auto">
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <span id="modalBadge" class="text-xs font-semibold text-purple-500 uppercase tracking-wider"></span>
-            <h3 id="modalTitle" class="text-2xl font-bold mt-1"></h3>
-          </div>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-purple-400 text-xl leading-none px-2">✕</button>
-        </div>
-        <p id="modalDesc" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4"></p>
-
-        <div class="mb-4">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-purple-500 dark:text-purple-400 mb-2">Tecnologías y función</h4>
-          <div id="modalTechTable" class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-purple-900/40"></div>
-        </div>
-
-        <ul id="modalPoints" class="text-sm space-y-2 text-zinc-600 dark:text-zinc-400 mb-6 list-disc pl-5"></ul>
-        <div class="flex justify-end">
-          <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition">
-            Cerrar
-          </button>
-        </div>
+      <p id="modalDesc" class="text-sm leading-relaxed text-slateWarm dark:text-mist"></p>
+      <ul id="modalBullets" class="space-y-2 text-sm text-charcoal dark:text-ivory list-disc pl-5"></ul>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeProjectModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emeraldDeep dark:bg-sageBright text-white dark:text-pineObsidian">
+          Cerrar
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-zinc-950 text-white border border-purple-500/60 shadow-xl shadow-purple-950/40 text-sm fade-in"></div>
-
   <script>
-    // Año actual
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('pm_theme', isDark ? 'dark' : 'light');
+    });
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Modo Oscuro / Claro
-    const html = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    function updateThemeBtn() {
-      themeToggle.textContent = html.classList.contains('dark') ? '☀️ Claro' : '🌙 Oscuro';
-    }
-    themeToggle.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-      updateThemeBtn();
-    });
-    if (localStorage.getItem('theme') === 'light') {
-      html.classList.remove('dark');
-      updateThemeBtn();
-    }
-
-    // Efecto Typing en Hero
-    const roles = [
-      'Desarrolladora Full Stack',
-      'Especialista en APIs REST & JWT',
-      'Creadora de LexPilot'
-    ];
-    let rIdx = 0, cIdx = 0, deleting = false;
-    const typingEl = document.getElementById('typingText');
-    function typeLoop() {
-      const current = roles[rIdx];
-      typingEl.textContent = current.slice(0, cIdx);
-      if (!deleting && cIdx < current.length) {
-        cIdx++;
-        setTimeout(typeLoop, 75);
-      } else if (deleting && cIdx > 0) {
-        cIdx--;
-        setTimeout(typeLoop, 40);
-      } else {
-        deleting = !deleting;
-        if (!deleting) rIdx = (rIdx + 1) % roles.length;
-        setTimeout(typeLoop, deleting ? 1400 : 350);
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('pollyanamend@gmail.com');
+        copyEmailBtn.textContent = 'Copiado';
+        setTimeout(() => (copyEmailBtn.textContent = 'Copiar'), 2000);
+      } catch {
+        copyEmailBtn.textContent = 'pollyanamend@gmail.com';
       }
-    }
-    typeLoop();
-
-    // Filtros de Proyectos
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.project-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterBtns.forEach(b => {
-          b.classList.remove('bg-purple-600', 'text-white');
-          b.classList.add('bg-zinc-200', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300');
-        });
-        btn.classList.add('bg-purple-600', 'text-white');
-        btn.classList.remove('bg-zinc-200', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300');
-
-        cards.forEach(card => {
-          const tags = card.dataset.tags;
-          if (filter === 'all' || tags.includes(filter)) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
     });
 
-    // Modales de Proyectos
-    const projectData = {
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent(`Contacto Portfolio — ${name}`);
+      const body = encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\n\n${message}`);
+      window.location.href = `mailto:pollyanamend@gmail.com?subject=${subject}&body=${body}`;
+      formStatus.textContent = 'Se ha abierto tu cliente de correo.';
+    });
+
+    const PROJECTS = {
       lexpilot: {
-        image: 'lexpilot.png',
-        badge: 'Proyecto personal · LegalTech & IA',
+        tag: 'Proyecto Personal · LegalTech',
         title: 'LexPilot',
-        desc: 'Plataforma inteligente diseñada para despachos de abogados y profesionales del derecho, con API REST en Spring Boot 4.1, seguridad JWT y soporte experimental de IA.',
-        techGroups: [
-          {
-            label: 'Frontend',
-            items: [
-              ['HTML5', 'Estructura de las páginas'],
-              ['CSS3', 'Diseño y estilos visuales'],
-              ['JavaScript', 'Interactividad y funcionalidades'],
-              ['Fetch API', 'Comunicación con el backend mediante HTTP'],
-              ['LocalStorage', 'Almacenamiento local del token JWT']
-            ]
-          },
-          {
-            label: 'Backend – Lógica y procesamiento',
-            items: [
-              ['Java 21', 'Lenguaje de programación'],
-              ['Spring Boot 4.1', 'Framework backend'],
-              ['Spring Web', 'Desarrollo de API REST'],
-              ['Spring Security', 'Seguridad y control de acceso'],
-              ['JWT', 'Autenticación mediante tokens'],
-              ['Maven', 'Gestión de dependencias'],
-              ['PostgreSQL 17', 'Base de datos relacional'],
-              ['Google Gemini API', 'Integración experimental de IA']
-            ]
-          }
-        ],
-        points: [
-          'Autenticación basada en JWT almacenado en LocalStorage y consumido vía Fetch API.',
-          'CRUD unificado de usuarios con control de acceso por roles (RBAC): ADMIN, ABOGADO y CLIENTE.',
-          'Arquitectura backend con Java 21, Spring Boot 4.1, Spring Security y PostgreSQL 17.'
+        desc: 'Aplicación web enfocada en el ámbito jurídico que une arquitectura backend moderna, control de accesos y asistencia experimental con IA.',
+        bullets: [
+          'Backend desarrollado con Java 21 y Spring Boot 4.1.',
+          'Autenticación y autorización mediante JWT y RBAC.',
+          'Persistencia relacional con PostgreSQL 17.',
+          'Integración experimental con Google Gemini API.'
         ]
       },
       dentrax: {
-        image: 'dentrax.png',
-        badge: 'HealthTech · En desarrollo',
+        tag: 'Proyecto Personal · Gestión Clínica',
         title: 'Dentrax',
-        desc: 'Aplicación web orientada a la digitalización y gestión diaria de clínicas dentales con un flujo de trabajo intuitivo.',
-        techGroups: [
-          {
-            label: 'Stack principal',
-            items: [
-              ['HTML5 / CSS3', 'Estructura y estilos de interfaz'],
-              ['Tailwind CSS', 'Sistema de diseño responsive'],
-              ['JavaScript (ES6+)', 'Lógica de cliente y estados'],
-              ['API REST', 'Comunicación con servicios'],
-              ['SQL', 'Persistencia de citas y tratamientos']
-            ]
-          }
-        ],
-        points: [
-          'Gestión de citas y calendario clínico.',
-          'Fichas de pacientes e historial de tratamientos.',
-          'Diseño modular pensado para escalar en entornos reales.'
+        desc: 'Plataforma web para la gestión odontológica integral bajo arquitectura cliente-servidor y servicios REST.',
+        bullets: [
+          'Modelado de pacientes, profesionales, citas, tratamientos e historial.',
+          'Backend en Java y Spring Boot con persistencia JPA y PostgreSQL.',
+          'Interfaz web con HTML, CSS, JavaScript y Bootstrap 5.'
         ]
       },
       neicom: {
-        image: 'Neicom.png',
-        badge: 'FP Superior en DAW · TFC en equipo',
-        title: 'Neicom',
-        desc: 'Trabajo de Fin de Curso (TFC) del Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web (DAW), desarrollado junto a compañeros de clase.',
-        techGroups: [
-          {
-            label: 'Stack principal',
-            items: [
-              ['HTML5 / CSS3', 'Interfaz adaptable'],
-              ['JavaScript', 'Interactividad y validación'],
-              ['Node.js / Express', 'Servidor y rutas'],
-              ['SQL / Relacional', 'Gestión de comunidades y usuarios']
-            ]
-          }
-        ],
-        points: [
-          'Desarrollo colaborativo junto a compañeros de curso en el marco del TFC.',
-          'Panel de incidencias, avisos, propuestas y gestión de usuarios.',
-          'Integración de operaciones CRUD completas y validación de datos.'
+        tag: 'TFC · CFGS DAW',
+        title: 'NeiCom',
+        desc: 'Proyecto grupal de Trabajo Fin de Curso (TFC) en DAW para la gestión de comunidades de vecinos.',
+        bullets: [
+          'Desarrollo en equipo aplicando metodologías y control de versiones.',
+          'Participación en el diseño, desarrollo e integración de la aplicación web.'
         ]
       }
     };
 
-    function openModal(id) {
-      const p = projectData[id];
-      const modalImg = document.getElementById('modalImage');
-      modalImg.src = p.image;
-      modalImg.alt = `Vista previa de ${p.title}`;
-      document.getElementById('modalBadge').textContent = p.badge;
+    const modal = document.getElementById('projectModal');
+    function openProjectModal(key) {
+      const p = PROJECTS[key];
+      if (!p) return;
+      document.getElementById('modalTag').textContent = p.tag;
       document.getElementById('modalTitle').textContent = p.title;
       document.getElementById('modalDesc').textContent = p.desc;
-
-      document.getElementById('modalTechTable').innerHTML = p.techGroups.map(group => `
-        <div class="border-b last:border-b-0 border-zinc-200 dark:border-purple-900/40">
-          <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider bg-zinc-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300">
-            ${group.label}
-          </div>
-          <table class="w-full text-left text-xs">
-            <tbody class="divide-y divide-zinc-200 dark:divide-purple-900/30">
-              ${group.items.map(([tech, fn]) => `
-                <tr>
-                  <td class="px-3 py-2 font-mono font-semibold text-zinc-900 dark:text-purple-200 whitespace-nowrap">${tech}</td>
-                  <td class="px-3 py-2 text-zinc-600 dark:text-zinc-400">${fn}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `).join('');
-
-      document.getElementById('modalPoints').innerHTML = p.points.map(pt => `<li>${pt}</li>`).join('');
-      const modal = document.getElementById('projectModal');
+      const ul = document.getElementById('modalBullets');
+      ul.innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-    function closeModal() {
-      const modal = document.getElementById('projectModal');
+
+    function closeProjectModal() {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
-    document.getElementById('projectModal').addEventListener('click', (e) => {
-      if (e.target.id === 'projectModal') closeModal();
-    });
 
-    // Simulador API LexPilot
-    const roleSelector = document.getElementById('roleSelector');
-    const epBtns = document.querySelectorAll('.ep-btn');
-    const statusBadge = document.getElementById('statusBadge');
-    const responseOutput = document.getElementById('responseOutput');
-    const epDescription = document.getElementById('epDescription');
-    let currentEp = 'get_all';
-
-    function renderApiResponse() {
-      const role = roleSelector.value;
-      let status = '200 OK', color = 'emerald', body = {}, desc = '';
-
-      if (role === 'NONE') {
-        status = '401 Unauthorized';
-        color = 'rose';
-        body = { error: 'Token JWT ausente o expirado' };
-        desc = 'El filtro de Spring Security rechaza cualquier petición sin un token válido.';
-      } else if (currentEp === 'get_all') {
-        if (role === 'ADMIN') {
-          status = '200 OK'; color = 'emerald';
-          body = [
-            { id: 1, email: 'admin@lexpilot.es', role: 'ADMIN' },
-            { id: 2, email: 'letrado@lexpilot.es', role: 'ABOGADO' }
-          ];
-          desc = 'Solo un usuario con rol ADMIN puede listar todos los usuarios del sistema.';
-        } else {
-          status = '403 Forbidden'; color = 'amber';
-          body = { error: 'Permisos insuficientes. Se requiere rol ADMIN.' };
-          desc = 'El token es válido, pero el rol actual no tiene acceso al listado global.';
-        }
-      } else if (currentEp === 'post') {
-        if (role === 'ADMIN') {
-          status = '201 Created'; color = 'emerald';
-          body = { id: 3, email: 'nuevo@lexpilot.es', role: 'ABOGADO', is_active: true };
-          desc = 'El ADMIN crea el usuario y su perfil asociado en una única transacción.';
-        } else {
-          status = '403 Forbidden'; color = 'amber';
-          body = { error: 'No autorizado para crear cuentas con privilegios.' };
-          desc = 'Restringido para evitar escalada de privilegios.';
-        }
-      } else if (currentEp === 'get_one') {
-        status = '200 OK'; color = 'emerald';
-        body = role === 'ADMIN'
-          ? { id: 2, email: 'letrado@lexpilot.es', role: 'ABOGADO' }
-          : { id: 5, email: `${role.toLowerCase()}@lexpilot.es`, role };
-        desc = 'ADMIN consulta cualquier perfil; ABOGADO y CLIENTE solo su propio perfil.';
-      } else if (currentEp === 'put') {
-        status = '200 OK'; color = 'emerald';
-        body = { message: 'Perfil actualizado correctamente', role };
-        desc = 'Permite actualizar datos del perfil. Solo ADMIN puede modificar el campo role.';
-      } else if (currentEp === 'delete') {
-        if (role === 'ADMIN') {
-          status = '204 No Content'; color = 'emerald';
-          body = { message: 'Borrado lógico aplicado (is_active = false)' };
-          desc = 'Se aplica borrado lógico para mantener la integridad referencial de los expedientes.';
-        } else {
-          status = '403 Forbidden'; color = 'amber';
-          body = { error: 'Solo ADMIN puede desactivar usuarios.' };
-          desc = 'El borrado de cuentas requiere privilegios de administrador.';
-        }
-      }
-
-      const colorMap = {
-        emerald: 'bg-emerald-500/20 text-emerald-400',
-        amber: 'bg-amber-500/20 text-amber-400',
-        rose: 'bg-rose-500/20 text-rose-400'
-      };
-      statusBadge.className = `px-2.5 py-1 rounded text-xs font-bold font-mono ${colorMap[color]}`;
-      statusBadge.textContent = status;
-      responseOutput.textContent = JSON.stringify(body, null, 2);
-      epDescription.textContent = desc;
-    }
-
-    epBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentEp = btn.dataset.ep;
-        epBtns.forEach(b => b.classList.remove('bg-purple-950/40', 'border-purple-500/60'));
-        btn.classList.add('bg-purple-950/40', 'border-purple-500/60');
-        renderApiResponse();
-      });
-    });
-    roleSelector.addEventListener('change', renderApiResponse);
-    renderApiResponse();
-
-    // Full Stack Tecnológico Tabs
-    const stacks = {
-      backend: ['Java 21', 'Spring Boot 4.1', 'Spring Web', 'Spring Security', 'JWT', 'Maven', 'API REST'],
-      frontend: ['HTML5', 'CSS3', 'JavaScript', 'Fetch API', 'LocalStorage', 'Tailwind CSS'],
-      data: ['PostgreSQL 17', 'Google Gemini API', 'Git & GitHub', 'Postman']
-    };
-    const stackContent = document.getElementById('stackContent');
-    const stackTabs = document.querySelectorAll('.stack-tab');
-
-    function renderStack(tab) {
-      stackContent.innerHTML = stacks[tab].map(item => `
-        <div class="p-4 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-purple-900/40 hover:border-purple-500/60 transition text-center font-medium text-sm">
-          ${item}
-        </div>
-      `).join('');
-    }
-    stackTabs.forEach(btn => {
-      btn.addEventListener('click', () => {
-        stackTabs.forEach(b => {
-          b.classList.remove('bg-purple-600', 'text-white');
-          b.classList.add('bg-zinc-200', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300');
-        });
-        btn.classList.add('bg-purple-600', 'text-white');
-        btn.classList.remove('bg-zinc-200', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300');
-        renderStack(btn.dataset.tab);
-      });
-    });
-    renderStack('backend');
-
-    // Formulario de Contacto + Toast
-    const toast = document.getElementById('toast');
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 3500);
-    }
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('nameInput').value.trim();
-      if (!name) return;
-      showToast(`¡Gracias, ${name}! Tu mensaje se ha enviado (simulación).`);
-      e.target.reset();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
     });
   </script>
 </body>
